@@ -17,6 +17,19 @@ def filter_mens(df: pd.DataFrame) -> pd.DataFrame:
     return df[df["tournament_name"].str.contains("Men's World Cup", regex=False, na=False)].copy()
 
 
+def normalize_country_name(name: str) -> str:
+    """Normalize historical country names for modern analytical summaries.
+
+    Raw data is preserved in clean tables. This function is used only for portfolio-level
+    summary charts, so Germany's titles are shown as 4 instead of splitting West Germany
+    and Germany.
+    """
+    mapping = {
+        "West Germany": "Germany",
+    }
+    return mapping.get(name, name)
+
+
 def save_bar_chart(df: pd.DataFrame, x: str, y: str, title: str, filename: str, xlabel: str = "", ylabel: str = "") -> None:
     plt.figure(figsize=(11, 6))
     ax = sns.barplot(data=df, x=x, y=y, hue=x, legend=False)
@@ -70,6 +83,8 @@ def build_team_match_table(matches: pd.DataFrame) -> pd.DataFrame:
     away["side"] = "away"
 
     team_matches = pd.concat([home, away], ignore_index=True)
+    team_matches["team"] = team_matches["team"].map(normalize_country_name)
+    team_matches["opponent"] = team_matches["opponent"].map(normalize_country_name)
     team_matches["points_like"] = team_matches["win"].astype(int) * 3 + team_matches["draw"].astype(int)
     return team_matches
 
@@ -100,7 +115,8 @@ def main() -> None:
     total_goal_events = int(len(goals))
     avg_goals_per_match = total_goals_by_score / total_matches
 
-    winners = tournaments.groupby("winner", as_index=False).size().rename(columns={"size": "titles"})
+    tournaments["winner_normalized"] = tournaments["winner"].map(normalize_country_name)
+    winners = tournaments.groupby("winner_normalized", as_index=False).size().rename(columns={"winner_normalized": "winner", "size": "titles"})
     winners = winners.sort_values(["titles", "winner"], ascending=[False, True])
 
     by_year = matches.groupby("year", as_index=False).agg(
@@ -127,7 +143,8 @@ def main() -> None:
     team_summary["win_rate"] = (team_summary["wins"] / team_summary["matches"]).round(3)
     team_summary = team_summary.sort_values(["wins", "goal_difference", "goals_for"], ascending=False)
 
-    top_scorers_by_team = goals.groupby("team_name", as_index=False).size().rename(columns={"team_name": "team", "size": "goal_events"})
+    goals["team_normalized"] = goals["team_name"].map(normalize_country_name)
+    top_scorers_by_team = goals.groupby("team_normalized", as_index=False).size().rename(columns={"team_normalized": "team", "size": "goal_events"})
     top_scorers_by_team = top_scorers_by_team.sort_values("goal_events", ascending=False)
 
     high_scoring_matches = matches.assign(
@@ -140,7 +157,8 @@ def main() -> None:
     for _, tournament in tournaments.iterrows():
         year = tournament["year"]
         host = tournament["host_country"]
-        year_team_matches = team_matches[(team_matches["year"] == year) & (team_matches["team"] == host)]
+        host_normalized = normalize_country_name(host)
+        year_team_matches = team_matches[(team_matches["year"] == year) & (team_matches["team"] == host_normalized)]
         if not year_team_matches.empty:
             host_performance_rows.append({
                 "year": year,
