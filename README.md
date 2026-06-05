@@ -35,12 +35,18 @@ world-cup-analytics/
 │   └── processed/           # готовые аналитические таблицы
 ├── reports/
 │   ├── figures/             # графики PNG
-│   ├── SUMMARY.md           # краткие выводы анализа
+│   ├── sql_results/          # результаты SQL-запросов
+│   ├── SUMMARY.md            # краткие выводы анализа
+│   ├── SQL_REPORT.md         # отчёт по SQLite/SQL части
 │   └── data_quality_report.md
+├── sql_queries/              # reusable SQL-запросы
+├── database/                 # SQLite база данных
+├── tests/                    # pytest-тесты
 ├── src/
-│   ├── download_data.py     # загрузка данных
-│   ├── analyze_worldcup.py  # расчёт метрик и графиков
-│   └── utils.py             # вспомогательные функции
+│   ├── download_data.py      # загрузка данных
+│   ├── analyze_worldcup.py   # расчёт метрик и графиков
+│   ├── build_sqlite_db.py    # загрузка processed CSV в SQLite + SQL queries
+│   └── utils.py              # вспомогательные функции
 ├── requirements.txt
 └── README.md
 ```
@@ -53,11 +59,16 @@ source .venv/bin/activate
 pip install -r requirements.txt
 python src/download_data.py
 python src/analyze_worldcup.py
+python src/build_sqlite_db.py
+python -m pytest tests/ -q
 ```
 
 После запуска появятся:
 
 - очищенные таблицы в `data/processed/`;
+- SQLite база в `database/worldcup.sqlite`;
+- SQL-запросы в `sql_queries/`;
+- результаты SQL-запросов в `reports/sql_results/`;
 - отчёты в `reports/`;
 - графики в `reports/figures/`.
 
@@ -75,7 +86,9 @@ python src/analyze_worldcup.py
 - динамику голов по годам;
 - преимущество хозяев;
 - самые результативные матчи;
-- карточки и серии пенальти.
+- карточки и серии пенальти;
+- загрузку готовых таблиц в SQLite;
+- reusable SQL-запросы для BI/reporting datasets.
 
 ## Почему это хороший первый проект для GitHub
 
