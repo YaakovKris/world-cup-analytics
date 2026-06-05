@@ -1,0 +1,23 @@
+year,matches,goals,avg_goals_per_match,host_country,winner,count_teams
+1930,18,70,3.89,Uruguay,Uruguay,13
+1934,17,70,4.12,Italy,Italy,16
+1938,18,84,4.67,France,Italy,15
+1950,22,88,4.0,Brazil,Uruguay,13
+1954,26,140,5.38,Switzerland,West Germany,16
+1958,35,126,3.6,Sweden,Brazil,16
+1962,32,89,2.78,Chile,Brazil,16
+1966,32,89,2.78,England,England,16
+1970,32,95,2.97,Mexico,Brazil,16
+1974,38,97,2.55,West Germany,West Germany,16
+1978,38,102,2.68,Argentina,Argentina,16
+1982,52,146,2.81,Spain,Italy,24
+1986,52,132,2.54,Mexico,Argentina,24
+1990,52,115,2.21,Italy,West Germany,24
+1994,52,141,2.71,United States,Brazil,24
+1998,64,171,2.67,France,France,32
+2002,64,161,2.52,"Korea, Japan",Brazil,32
+2006,64,147,2.3,Germany,Italy,32
+2010,64,145,2.27,South Africa,Spain,32
+2014,64,171,2.67,Brazil,Germany,32
+2018,64,169,2.64,Russia,France,32
+2022,64,172,2.69,Qatar,Argentina,32
