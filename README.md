@@ -1,106 +1,159 @@
-# FIFA World Cup Analytics Project
+# FIFA World Cup Analytics
 
-Учебный Python-проект для GitHub: анализ истории мужских чемпионатов мира FIFA с 1930 по 2022 год.
+A portfolio data analytics project that explores the history of the FIFA Men's World Cup using Python, SQL, SQLite and data visualization.
 
-## Цель проекта
+The project demonstrates a practical end-to-end analytics workflow: data collection, data quality checks, cleaning, transformation, metric calculation, SQL reporting, visualization and clear business-style insights.
 
-Показать базовые навыки Python для Data/BI/Analytics:
+## Project Goals
 
-- загрузка открытых данных из GitHub;
-- проверка качества данных;
-- очистка и подготовка датасетов;
-- расчёт бизнес/спортивных метрик;
-- визуализация трендов;
-- оформление проекта как GitHub portfolio project.
+The goal of this project is to analyze historical World Cup data and answer questions such as:
 
-## Источник данных
+- Which countries won the most World Cup titles?
+- Which teams achieved the highest number of wins and goals?
+- How did tournament size and scoring trends change over time?
+- Did host countries perform better than other teams?
+- Which matches were the highest scoring?
+- How can raw CSV files be transformed into clean BI/reporting datasets?
 
-Используется открытая база данных [`jfjelstul/worldcup`](https://github.com/jfjelstul/worldcup):
+## Technologies Used
 
-- `tournaments.csv` — турниры;
-- `matches.csv` — матчи;
-- `goals.csv` — голы;
-- `bookings.csv` — карточки;
-- `penalty_kicks.csv` — пенальти в сериях;
-- `teams.csv` — команды и конфедерации.
+- **Python** — data processing and analysis
+- **Pandas** — data cleaning, joins, aggregations and transformations
+- **Matplotlib** — data visualization
+- **SQLite** — local analytical database
+- **SQL** — reusable reporting queries
+- **Pytest** — validation tests for the SQLite/export layer
+- **Git & GitHub** — version control and portfolio publishing
+- **CSV datasets** — raw and processed analytical data
 
-Проект фильтрует только мужские турниры FIFA World Cup.
+## What I Did Technically
 
-## Структура проекта
+In this project I built a complete small analytics pipeline:
+
+1. Downloaded raw FIFA World Cup datasets from an open-source GitHub data source.
+2. Loaded multiple CSV files into Python using Pandas.
+3. Inspected dataset structure, columns, missing values and data types.
+4. Filtered the data to focus on men's FIFA World Cup tournaments.
+5. Cleaned and standardized team/country names for historical consistency.
+6. Created processed analytical tables for tournaments, matches, teams, goals, cards and penalty shootouts.
+7. Calculated key metrics including titles, wins, goals, average goals per match, host-country performance and penalty shootout statistics.
+8. Built visual charts to communicate trends and top-performing teams.
+9. Exported cleaned/processed datasets into a local SQLite database.
+10. Wrote reusable SQL queries for BI-style reporting outputs.
+11. Generated report files and CSV outputs for analysis results.
+12. Added automated tests to validate the SQLite export and query outputs.
+13. Organized the project with a clean GitHub portfolio structure.
+
+## Dataset Source
+
+This project uses the open-source [`jfjelstul/worldcup`](https://github.com/jfjelstul/worldcup) dataset.
+
+Main input files:
+
+- `tournaments.csv` — tournament metadata
+- `matches.csv` — match-level data
+- `goals.csv` — goal events
+- `bookings.csv` — yellow/red card events
+- `penalty_kicks.csv` — penalty shootout data
+- `teams.csv` — team and confederation information
+
+## Project Structure
 
 ```text
 world-cup-analytics/
 ├── data/
-│   ├── raw/                 # исходные CSV-файлы
-│   └── processed/           # готовые аналитические таблицы
+│   ├── raw/                  # original downloaded CSV files
+│   └── processed/            # cleaned analytical datasets
+├── database/
+│   └── worldcup.sqlite       # local SQLite analytical database
 ├── reports/
-│   ├── figures/             # графики PNG
-│   ├── sql_results/          # результаты SQL-запросов
-│   ├── SUMMARY.md            # краткие выводы анализа
-│   ├── SQL_REPORT.md         # отчёт по SQLite/SQL части
+│   ├── figures/              # generated PNG charts
+│   ├── sql_results/          # SQL query outputs as CSV
+│   ├── SUMMARY.md            # main analysis summary
+│   ├── SQL_REPORT.md         # SQL / SQLite report
 │   └── data_quality_report.md
-├── sql_queries/              # reusable SQL-запросы
-├── database/                 # SQLite база данных
-├── tests/                    # pytest-тесты
+├── sql_queries/              # reusable SQL queries
 ├── src/
-│   ├── download_data.py      # загрузка данных
-│   ├── analyze_worldcup.py   # расчёт метрик и графиков
-│   ├── build_sqlite_db.py    # загрузка processed CSV в SQLite + SQL queries
-│   └── utils.py              # вспомогательные функции
+│   ├── download_data.py      # downloads raw source data
+│   ├── analyze_worldcup.py   # cleans data, calculates metrics, creates charts
+│   ├── build_sqlite_db.py    # builds SQLite database and SQL outputs
+│   └── utils.py              # shared helper functions
+├── tests/
+│   └── test_sqlite_export.py # pytest validation tests
 ├── requirements.txt
+├── PROJECT_EXPLAINED_RU.md
+├── LEARNING_GUIDE_RU.md
 └── README.md
 ```
 
-## Как запустить
+## How to Run
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+
 python src/download_data.py
 python src/analyze_worldcup.py
 python src/build_sqlite_db.py
 python -m pytest tests/ -q
 ```
 
-После запуска появятся:
+After running the pipeline, the project generates:
 
-- очищенные таблицы в `data/processed/`;
-- SQLite база в `database/worldcup.sqlite`;
-- SQL-запросы в `sql_queries/`;
-- результаты SQL-запросов в `reports/sql_results/`;
-- отчёты в `reports/`;
-- графики в `reports/figures/`.
+- cleaned CSV files in `data/processed/`
+- SQLite database in `database/worldcup.sqlite`
+- reusable SQL queries in `sql_queries/`
+- SQL output tables in `reports/sql_results/`
+- visual charts in `reports/figures/`
+- markdown reports in `reports/`
 
-## Главные метрики
+## Key Metrics and Outputs
 
-Проект считает:
+The project calculates and visualizes:
 
-- количество турниров;
-- количество матчей;
-- количество голов;
-- средние голы за матч;
-- команды-чемпионы и количество титулов;
-- топ команд по победам;
-- топ команд по голам;
-- динамику голов по годам;
-- преимущество хозяев;
-- самые результативные матчи;
-- карточки и серии пенальти;
-- загрузку готовых таблиц в SQLite;
-- reusable SQL-запросы для BI/reporting datasets.
+- number of tournaments, matches and goals
+- average goals per match by year
+- World Cup winners and title counts
+- top teams by wins
+- top teams by goals
+- highest-scoring matches
+- host country performance
+- cards by tournament
+- penalty shootout conversion statistics
+- BI-ready reporting tables in SQLite and CSV format
 
-## Почему это хороший первый проект для GitHub
+## Example Business / BI Value
 
-Этот проект похож на формат учебных проектов Яндекс Практикума по Python для анализа данных:
+Although the dataset is sports-related, the workflow mirrors real BI and analytics work:
 
-1. Есть реальный датасет.
-2. Есть проверка данных.
-3. Есть очистка и подготовка.
-4. Есть метрики и визуализации.
-5. Есть итоговые выводы простым языком.
-6. Есть структура репозитория, понятная рекрутеру.
+- raw data ingestion
+- data validation and cleaning
+- metric definition
+- analytical table creation
+- SQL reporting layer
+- visual storytelling
+- documentation for business users and technical reviewers
 
-## Краткий вывод
+The same approach can be applied to sales, operations, customer behavior, finance or enterprise reporting datasets.
 
-Чемпионаты мира становятся крупнее по числу команд и матчей, но средняя результативность после ранних турниров стабилизировалась. Исторически доминируют несколько стран, а статус хозяина турнира даёт заметное, но не гарантированное преимущество.
+## Skills Demonstrated
+
+- Data cleaning and transformation with Pandas
+- Exploratory Data Analysis (EDA)
+- KPI / metric design
+- Data visualization
+- SQL querying and reporting
+- SQLite database creation
+- Reproducible project structure
+- Automated testing with Pytest
+- GitHub portfolio documentation
+
+## Summary Insight
+
+World Cup tournaments have grown significantly over time in number of teams and matches. A small group of countries historically dominates title counts and match wins, while host-country advantage exists but does not guarantee tournament success.
+
+## Author
+
+**Yaakov Kris**  
+BI Developer | Data Analytics | Power BI | SQL | Python
